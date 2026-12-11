@@ -254,6 +254,12 @@ input[type=text]::placeholder{color:#5f7a8a}
 .modal-note{font-size:12px;color:var(--muted);line-height:1.55;margin:11px 2px 13px}
 .modal-note b{color:var(--ice);font-weight:500}
 .modal-actions{display:grid;grid-template-columns:1.4fr 1fr;gap:9px}
+.modal-img img{-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.modal-status{
+  margin:0 0 11px;padding:9px 12px;border-radius:11px;font-size:13px;line-height:1.5;
+  background:rgba(61,220,132,.1);border:1px solid rgba(61,220,132,.4);color:var(--success);
+}
+.modal-status.warn{background:rgba(255,176,32,.1);border-color:rgba(255,176,32,.45);color:var(--warn)}
 
 @media (max-width:920px){
   .layout{display:block;height:auto}
@@ -396,6 +402,25 @@ input[type=text]::placeholder{color:#5f7a8a}
   <!-- ══ ПАНЕЛЬ КЕРУВАННЯ ══ -->
   <aside class="panel" aria-label="Керування ялинкою">
 
+<div class="group">
+      <h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21C5 15 2.5 11 4.5 7.5 6 5 9.5 4.7 12 8c2.5-3.3 6-3 7.5-.5C21.5 11 19 15 12 21z"/></svg>Добре слово</h3>
+      <div class="wishrow">
+        <input type="text" id="wishInput" maxlength="16" placeholder="Напр., «Родина»" aria-label="Твоє добре слово">
+        <button class="btn primary small" id="wishBtn">Повісити ✨</button>
+      </div>
+      <div class="wchips" id="wchips">
+        <button data-word="Дружба">Дружба</button>
+        <button data-word="Мир">Мир</button>
+        <button data-word="Турбота">Турбота</button>
+        <button data-word="Радість">Радість</button>
+        <button data-word="Надія">Надія</button>
+        <button data-word="Вдячність">Вдячність</button>
+        <button data-word="Підтримка">Підтримка</button>
+        <button data-word="Добро">Добро</button>
+      </div>
+      <p class="note">Повісь на ялинку слово, яке хочеш подарувати світу. Воно засяє на кульці серед інших прикрас.</p>
+    </div>
+
     <div class="group">
       <h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l5 7h-3l6 8h-4.5L21 22H3l5.5-5H4l6-8H7z"/></svg>Ялинка</h3>
       <div class="row"><label>Висота <output id="oHeight">100%</output></label>
@@ -488,26 +513,7 @@ input[type=text]::placeholder{color:#5f7a8a}
         <label class="switch"><input type="checkbox" id="scDust" checked><i></i></label></div>
       <div class="trow"><span>Падаючі зорі та санчата 🛷</span>
         <label class="switch"><input type="checkbox" id="scSky" checked><i></i></label></div>
-    </div>
-
-    <div class="group">
-      <h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21C5 15 2.5 11 4.5 7.5 6 5 9.5 4.7 12 8c2.5-3.3 6-3 7.5-.5C21.5 11 19 15 12 21z"/></svg>Добре слово</h3>
-      <div class="wishrow">
-        <input type="text" id="wishInput" maxlength="16" placeholder="Напр., «Родина»" aria-label="Твоє добре слово">
-        <button class="btn primary small" id="wishBtn">Повісити ✨</button>
-      </div>
-      <div class="wchips" id="wchips">
-        <button data-word="Дружба">Дружба</button>
-        <button data-word="Мир">Мир</button>
-        <button data-word="Турбота">Турбота</button>
-        <button data-word="Радість">Радість</button>
-        <button data-word="Надія">Надія</button>
-        <button data-word="Вдячність">Вдячність</button>
-        <button data-word="Підтримка">Підтримка</button>
-        <button data-word="Добро">Добро</button>
-      </div>
-      <p class="note">Повісь на ялинку слово, яке хочеш подарувати світу. Воно засяє на кульці серед інших прикрас.</p>
-    </div>
+    </div>  
 
     <div class="group">
       <h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V6l10-2v11.5"/><circle cx="6.5" cy="18" r="2.8"/><circle cx="16.5" cy="15.5" r="2.8"/></svg>Звук</h3>
@@ -534,12 +540,11 @@ input[type=text]::placeholder{color:#5f7a8a}
       <button class="x" id="cardClose" aria-label="Закрити">✕</button>
     </div>
     <div class="modal-img"><img id="cardImg" alt="Новорічна листівка з твоєю ялинкою" draggable="false"></div>
-    <p class="modal-note"><b>PNG 1200×1500</b> — ялинка має ті самі пропорції, що й на екрані.
-      На телефоні можна також утримати палець на зображенні й обрати «Зберегти фото».</p>
+    <p class="modal-status" id="cardStatus" role="status" aria-live="polite" hidden></p>
     <div class="modal-actions">
       <button class="btn primary" id="cardDownload">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 20h16"/></svg>
-        Завантажити PNG
+        <span id="cardDlLbl">Завантажити PNG</span>
       </button>
       <button class="btn ghost" id="cardCloseBtn">Закрити</button>
     </div>
@@ -1321,8 +1326,19 @@ function startMagic(){
 }
 
 /* ═══════════════ export: preview + reliable PNG download ═══════════════ */
-let exportURL=null;
-function releaseURL(){if(exportURL&&exportURL.startsWith("blob:"))URL.revokeObjectURL(exportURL);exportURL=null;}
+let exportURL=null,exportFile=null;
+const UA=navigator.userAgent||"";
+const IS_IOS=/iPhone|iPad|iPod/i.test(UA)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const IS_MOBILE=IS_IOS||/Android/i.test(UA);
+/* вбудовані браузери (Facebook, Instagram, Messenger…) часто блокують звичайне завантаження */
+const IN_APP=/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|Line\/|Viber|Telegram/i.test(UA);
+function cardName(){return`moya-yalynka-${NY}.png`;}
+function setStatus(msg,warn){
+  const el=$("#cardStatus");
+  if(!msg){el.hidden=true;el.textContent="";return;}
+  el.textContent=msg;el.classList.toggle("warn",!!warn);el.hidden=false;
+}
+function releaseURL(){if(exportURL&&exportURL.startsWith("blob:"))URL.revokeObjectURL(exportURL);exportURL=null;exportFile=null;}
 async function makeCard(){
   try{
     await Promise.all([
@@ -1358,9 +1374,17 @@ async function openExport(){
       exportURL=url;$("#cardImg").src=url;
       $("#cardModal").classList.add("show");document.body.classList.add("locked");
       const f=$("#flash");f.classList.add("on");setTimeout(()=>f.classList.remove("on"),90);
-      sShutter();$("#cardDownload").focus();
+      setStatus("");
+      $("#cardDlLbl").textContent=IS_MOBILE?"Зберегти на телефон":"Завантажити PNG";
+      sShutter();if(!IS_MOBILE)$("#cardDownload").focus();
     };
-    if(c.toBlob){c.toBlob(b=>show(b?URL.createObjectURL(b):c.toDataURL("image/png")),"image/png");}
+    if(c.toBlob){c.toBlob(b=>{
+      if(b){
+        /* File готуємо заздалегідь, щоб share() виконався одразу в момент дотику */
+        try{exportFile=new File([b],cardName(),{type:"image/png"});}catch(e){exportFile=null;}
+        show(URL.createObjectURL(b));
+      }else show(c.toDataURL("image/png"));
+    },"image/png");}
     else show(c.toDataURL("image/png"));
   }catch(e){toast("Не вдалося створити листівку 😔");}
   finally{btn.disabled=false;lbl.textContent="Листівка PNG";}
@@ -1370,12 +1394,36 @@ function closeExport(){
   $("#exportBtn").focus();
   setTimeout(releaseURL,300);
 }
-function downloadCard(){
+async function downloadCard(){
   if(!exportURL)return;
-  const a=document.createElement("a");
-  a.href=exportURL;a.download=`moya-yalynka-${NY}.png`;
-  document.body.appendChild(a);a.click();a.remove();
-  sShutter();toast("Листівку збережено 📸");
+  /* 1) iPhone/iPad та вбудовані браузери: системне меню «Поділитися» → «Зберегти зображення».
+        Це єдиний надійний шлях до Фото на iOS. */
+  if((IS_IOS||(IS_MOBILE&&IN_APP))&&exportFile&&navigator.share&&navigator.canShare){
+    try{
+      if(navigator.canShare({files:[exportFile]})){
+        await navigator.share({files:[exportFile],title:"Моя ялинка"});
+        sShutter();
+        setStatus(IS_IOS?"Готово! Якщо ви обрали «Зберегти зображення», листівка вже у «Фото» 📸":"Готово! 📸");
+        return;
+      }
+    }catch(e){
+      if(e&&e.name==="AbortError")return;   /* користувач сам закрив меню */
+    }
+  }
+  /* 2) Звичайне завантаження: Android Chrome/Samsung Internet та комп'ютер зберігають одразу */
+  try{
+    const a=document.createElement("a");
+    a.href=exportURL;a.download=cardName();a.rel="noopener";
+    document.body.appendChild(a);a.click();a.remove();
+    sShutter();
+  }catch(e){}
+  if(IN_APP){
+    setStatus("Цей браузер може блокувати збереження. Утримуйте палець на листівці → «Зберегти зображення», або відкрийте посилання в Chrome/Safari (меню ⋮ → «Відкрити в браузері»).",true);
+  }else if(IS_MOBILE){
+    setStatus("Листівку збережено 📸 Шукайте її в «Завантаженнях» або в Галереї.");
+  }else{
+    setStatus("Листівку збережено 📸");
+  }
 }
 $("#exportBtn").addEventListener("click",openExport);
 $("#cardDownload").addEventListener("click",downloadCard);
@@ -1562,3 +1610,4 @@ function syncUI(){
 </script>
 </body>
 </html>
+
